@@ -1,0 +1,14 @@
+name: Unit tests on PR
+
+on:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run unit tests
+        run: pytest tests/unit
